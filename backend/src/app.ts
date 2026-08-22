@@ -21,7 +21,15 @@ if (config.env !== 'test') {
 }
 
 app.get('/health', (_req, res) => {
-  sendSuccess(res, { status: 'ok', timestamp: new Date().toISOString() }, 'Server is healthy');
+  sendSuccess(
+    res,
+    {
+      status: 'ok',
+      timestamp: new Date().toISOString(),
+      uptimeSeconds: Math.floor(process.uptime()),
+    },
+    'Server is healthy',
+  );
 });
 
 app.use('/api/v1', apiRoutes);
