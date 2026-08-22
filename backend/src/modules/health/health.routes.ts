@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { getPool } from '../config/database.js';
-import { asyncHandler } from '../shared/utils/asyncHandler.js';
-import { sendSuccess } from '../shared/responses/apiResponse.js';
+import { getPool } from '../../config/database.js';
+import { asyncHandler } from '../../shared/utils/asyncHandler.js';
+import { sendSuccess } from '../../shared/responses/apiResponse.js';
 
 const router = Router();
 
