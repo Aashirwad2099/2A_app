@@ -1,0 +1,263 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: calc(110px + var(--safe-bottom));
+}
+
+.back {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.headerCard {
+  background: linear-gradient(180deg, #122a1c, #0d1f14);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.series {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.rules {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  border-radius: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chipActive {
+  background: var(--green);
+  color: #041008;
+  border-color: transparent;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.playerSelected {
+  border-color: rgba(111, 232, 154, 0.4);
+  background: rgba(111, 232, 154, 0.08);
+}
+
+.playerMain {
+  min-width: 0;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.meta {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.selectBtn {
+  border: 0;
+  border-radius: 10px;
+  min-width: 64px;
+  min-height: 34px;
+  font-weight: 800;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.selectBtnOn {
+  background: var(--green);
+  color: #041008;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  margin-top: auto;
+  background: rgba(6, 17, 12, 0.96);
+  border-top: 1px solid var(--surface-line);
+  padding: 10px 0 calc(10px + var(--safe-bottom));
+  backdrop-filter: blur(12px);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.summary strong {
+  color: var(--text);
+}
+
+.cvRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.select {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  padding: 0 10px;
+  font-size: 0.82rem;
+}
+
+.save {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--green) 0%, #4fd87a 100%);
+  color: #041008;
+  font-weight: 800;
+}
+
+.save:disabled {
+  opacity: 0.55;
+}
+
+.savedCard {
+  background: linear-gradient(180deg, #122a1c, #0d1f14);
+  border: 1px solid rgba(111, 232, 154, 0.22);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.savedTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.teamsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.newTeamBtn {
+  border: 0;
+  border-radius: 10px;
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--green);
+  color: #041008;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.teamsEmpty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.teamRow {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.teamRow:last-child {
+  border-bottom: 0;
+}
+
+.teamRowActive {
+  color: var(--green);
+}
+
+.savedPlayer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.savedPlayer:last-child {
+  border-bottom: 0;
+}
+
+.tag {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sentinel {
+  min-height: 28px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 4px 0 12px;
+}

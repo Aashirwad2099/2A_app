@@ -1,0 +1,241 @@
+:root {
+  --bg: #06110c;
+  --bg-elevated: #0b1a12;
+  --bg-card: #0f2318;
+  --surface-line: rgba(255, 255, 255, 0.07);
+  --green: #6fe89a;
+  --green-deep: #1f9a4f;
+  --gold: #d4b56a;
+  --red: #e85d5d;
+  --text: #f2f7f3;
+  --text-muted: #8fa89a;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: #030806;
+  line-height: 1.45;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: #030806;
+  color: var(--text);
+  overscroll-behavior: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.phone-frame {
+  width: min(100%, 430px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(47, 140, 78, 0.28), transparent 55%),
+    radial-gradient(ellipse 70% 40% at 100% 30%, rgba(212, 181, 106, 0.06), transparent 50%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.015) 0%,
+      transparent 40%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 47px,
+      rgba(111, 232, 154, 0.028) 47px,
+      rgba(111, 232, 154, 0.028) 48px
+    ),
+    var(--bg);
+  overflow: hidden;
+}
+
+@media (min-width: 480px) {
+  body {
+    display: grid;
+    place-items: center;
+    padding: 18px 0;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(31, 154, 79, 0.22), transparent 32%),
+      radial-gradient(circle at 82% 88%, rgba(212, 181, 106, 0.08), transparent 28%),
+      #030806;
+  }
+
+  .phone-frame {
+    width: 390px;
+    height: min(844px, calc(100dvh - 36px));
+    min-height: 0;
+    border-radius: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 0 0 9px #0a100c,
+      0 28px 56px rgba(0, 0, 0, 0.5);
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 118px;
+    height: 26px;
+    border-radius: 18px;
+    background: #040a07;
+    z-index: 30;
+  }
+}
+
+html.native-app,
+html.native-app body,
+html.native-app #root {
+  height: 100%;
+  min-height: 100dvh;
+}
+
+html.native-app body {
+  display: block;
+  padding: 0;
+  background: var(--bg);
+}
+
+html.native-app .phone-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+html.native-app .phone-notch {
+  display: none;
+}
+
+.app-shell {
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(12px + var(--safe-top)) 14px 0;
+}
+
+@media (min-width: 480px) {
+  .app-shell {
+    min-height: 100%;
+    height: 100%;
+    padding-top: 42px;
+  }
+}
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.error-banner {
+  background: rgba(232, 93, 93, 0.1);
+  border: 1px solid rgba(232, 93, 93, 0.28);
+  color: #ffc4c4;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  animation: fadeRise 0.35s ease both;
+}
+
+.success-banner {
+  background: rgba(111, 232, 154, 0.1);
+  border: 1px solid rgba(111, 232, 154, 0.25);
+  color: #c5f5d5;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  animation: fadeRise 0.35s ease both;
+}
+
+.loading {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 32px 0;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes brandMark {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

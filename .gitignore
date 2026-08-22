@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+
+# Temp / local scratch
+.tmp-contest-xlsx/
+.tmp*/
+backend/probe-out.txt
+*.probe-out.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Capacitor / Android local build junk (source under frontend/android stays)
+frontend/android/.idea/
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/captures/
+frontend/android/*.apk
+frontend/android/*.aab
+frontend/android/*.ap_
+frontend/android/app/release/

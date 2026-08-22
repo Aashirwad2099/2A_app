@@ -1,0 +1,259 @@
+.panel {
+  background: linear-gradient(180deg, #122a1c 0%, #0d1f14 100%);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius);
+  padding: 16px;
+  animation: fadeRise 0.4s ease both;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.sub {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.balanceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.balanceCard {
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid var(--surface-line);
+  border-radius: 12px;
+  padding: 14px 12px;
+}
+
+.balanceCard strong {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.balanceCard.wide {
+  grid-column: 1 / -1;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  border-radius: 10px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.tabActive {
+  background: rgba(111, 232, 154, 0.14);
+  color: var(--green);
+  border-color: rgba(111, 232, 154, 0.32);
+}
+
+.card {
+  background: linear-gradient(180deg, #122a1c 0%, #0d1f14 100%);
+  border: 1px solid var(--surface-line);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeRise 0.4s ease both;
+  transition: border-color 0.2s ease;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(212, 181, 106, 0.14);
+  color: var(--gold);
+}
+
+.badgeGreen {
+  background: rgba(111, 232, 154, 0.14);
+  color: var(--green);
+}
+
+.badgeRed {
+  background: rgba(232, 93, 93, 0.14);
+  color: #ffb4b6;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 11px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 800;
+  background: linear-gradient(180deg, var(--green) 0%, #4fd87a 100%);
+  color: #041008;
+}
+
+.btnGhost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btnDanger {
+  background: rgba(232, 93, 93, 0.14);
+  color: #ffb4b6;
+  border: 1px solid rgba(232, 93, 93, 0.25);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  padding: 0 12px;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: rgba(111, 232, 154, 0.4);
+}
+
+.textarea {
+  min-height: 80px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 28px 12px;
+}
+
+.linkRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.linkChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(111, 232, 154, 0.12);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.qtyGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.qtyBtn {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.qtyActive {
+  background: rgba(111, 232, 154, 0.16);
+  border-color: rgba(111, 232, 154, 0.38);
+  color: var(--green);
+}
+
+.listItem {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.listItem:last-child {
+  border-bottom: 0;
+}

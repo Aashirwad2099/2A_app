@@ -1,0 +1,252 @@
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.contestLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  animation: riseIn 0.35s ease both;
+}
+
+.joinedTag {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.sectionTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.sectionHead .sectionTitle {
+  margin: 0;
+}
+
+.hint {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.prizeList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prizeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border);
+  animation: riseIn 0.35s ease both;
+}
+
+.teamGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.teamCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border);
+  animation: teamPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.teamTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.teamMeta {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.success {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(61, 220, 108, 0.12);
+  border: 1px solid rgba(61, 220, 108, 0.28);
+  color: #b7ebc5;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: end center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  width: min(420px, 100%);
+  background: linear-gradient(180deg, #163223, #0f2116);
+  border: 1px solid var(--surface-line);
+  border-radius: 20px 20px 16px 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.modalSub {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.modalTotal {
+  margin: 12px 0;
+  font-size: 0.95rem;
+}
+
+.modalTotal strong {
+  color: var(--green);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes teamPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lockedTeam {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.playerList {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.playerList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.playerList li:last-child {
+  border-bottom: 0;
+}
+
+.winnerCard {
+  border-color: rgba(212, 181, 106, 0.42);
+}
+
+.winnerText {
+  color: var(--gold);
+}
+
+.winnerBanner {
+  border-color: rgba(231, 196, 90, 0.4);
+  background: linear-gradient(180deg, rgba(231, 196, 90, 0.14), #0f2116);
+}
+
+.resultBanner {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.badgeRow {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CoverDrive</string>
+    <string name="title_activity_main">CoverDrive</string>
+    <string name="package_name">com.coverdrive.app</string>
+    <string name="custom_url_scheme">com.coverdrive.app</string>
+</resources>
