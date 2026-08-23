@@ -3,6 +3,8 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const isProduction = process.env.NODE_ENV === 'production';
+/** Render sets RENDER=true on every service */
+const isRender = Boolean(process.env.RENDER);
 
 if (isProduction && !process.env.JWT_SECRET) {
   throw new Error('Missing required environment variable: JWT_SECRET');
@@ -18,10 +20,18 @@ function parseSeconds(value: string | undefined, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function resolveHost(): string {
+  // PaaS (Render) must bind on all interfaces or health checks fail
+  if (isRender || isProduction) {
+    return '0.0.0.0';
+  }
+  return process.env.HOST || 'localhost';
+}
+
 export const env = {
   NODE_ENV: process.env.NODE_ENV || 'development',
   PORT: parseInt(process.env.PORT ?? '3000', 10) || 3000,
-  HOST: process.env.HOST || 'localhost',
+  HOST: resolveHost(),
   CORS_ORIGIN: process.env.CORS_ORIGIN || '*',
   DATABASE_URL: process.env.DATABASE_URL || '',
   JWT_SECRET: process.env.JWT_SECRET || 'dev-secret-change-in-production',
